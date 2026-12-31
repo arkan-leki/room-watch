@@ -8,6 +8,15 @@ ordinary Linux tools; the lock, screensaver and power mode buttons need Omarchy.
 It's a hobby project, not a certified alarm: it can't warn you when the laptop has
 no power or no internet.
 
+<p align="center">
+  <img src="docs/phone.png" width="360" alt="Room Watch on a phone: the camera behind a closed shutter, the guard switched on, the electricity status, and buttons to lock the PC and keep it running with the lid closed.">
+  <img src="docs/phone-dials.png" width="360" alt="Further down the page: round dials for CPU and memory use, the last hour of CPU temperature and use, disk, fans and internet.">
+</p>
+
+![Room Watch on a computer, with the week's power cuts beside the camera](docs/desktop.png)
+
+The numbers in these pictures are made up.
+
 - **Room:** live camera, live sound, talk through the PC's speakers, photos, and
   clips with sound (up to 1 minute).
 - **Guard:** watches the room, saves a photo and alerts you when something moves
