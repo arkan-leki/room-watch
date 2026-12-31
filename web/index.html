@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1d1e23">
+<title>Room Watch</title>
+<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="layout">
+  <section class="room" aria-label="Camera and sound">
+    <div class="stage" id="stage">
+      <canvas id="view" width="640" height="360" role="img" aria-label="Live camera picture"></canvas>
+      <div class="shutter top" aria-hidden="true"></div>
+      <div class="shutter bottom" aria-hidden="true"></div>
+      <button class="open" id="open" type="button">Open camera</button>
+      <p class="stage-note" id="stage-note" role="status"></p>
+    </div>
+    <div class="controls">
+      <button type="button" id="sound" aria-pressed="false"><span id="sound-label">Listen</span>
+        <span class="level" aria-hidden="true"><i id="level"></i></span></button>
+      <button type="button" id="talk" aria-pressed="false">Talk</button>
+      <button type="button" id="record" aria-pressed="false">Record</button>
+      <button type="button" id="bright" aria-pressed="false" disabled>Brighten</button>
+      <button type="button" id="sharp" aria-pressed="false" disabled>Sharper</button>
+      <button type="button" id="photo" disabled>Photo</button>
+    </div>
+    <label class="volume" id="volume-row" hidden>Volume <input type="range" id="volume" min="0" max="8" step="0.1" value="3"></label>
+    <p class="note" id="sound-note" role="status"></p>
+    <div class="note-row" id="talk-row" hidden><p id="talk-note" role="status"></p>
+      <button type="button" class="small" id="talk-cancel">Cancel</button></div>
+    <p class="note" id="record-note" role="status"></p>
+    <div class="switch-row guard">
+      <div><h2 id="guard-name">Guard</h2><p id="guard-note">Tells you when something moves in the room.</p></div>
+      <button type="button" class="switch" id="guard" role="switch" aria-checked="false" aria-labelledby="guard-name"><i></i></button>
+    </div>
+  </section>
+
+  <div class="readings">
+    <section class="power" id="power" aria-live="polite">
+      <h1 id="power-title">Connecting to your PC</h1>
+      <p id="power-detail"></p>
+    </section>
+
+    <section class="away">
+      <h2>When you're away</h2>
+      <button type="button" class="small" id="lock">Lock this PC</button>
+      <div class="switch-row" id="lid-row">
+        <div><h2 id="lid-name">Lid mode</h2><p id="lid-note"></p></div>
+        <button type="button" class="switch" id="lid" role="switch" aria-checked="false" aria-labelledby="lid-name"><i></i></button>
+      </div>
+      <p id="away-note" role="status"></p>
+    </section>
+
+    <section class="switch-row" aria-label="Alerts">
+      <div><h2 id="alerts-name">Alerts on this phone</h2><p id="alerts-note" role="status"></p>
+        <button type="button" class="small" id="alerts-test" hidden>Send a test alert</button></div>
+      <button type="button" class="switch" id="alerts" role="switch" aria-checked="false" aria-labelledby="alerts-name" disabled><i></i></button>
+    </section>
+
+    <section class="saved" id="saved-section" hidden>
+      <h2>Photos and clips</h2>
+      <ul id="saved"></ul>
+      <button type="button" class="small" id="saved-more" hidden>Show all</button>
+    </section>
+
+    <section class="week">
+      <h2>Power cuts this week</h2>
+      <ol id="week"></ol>
+      <p class="hours" aria-hidden="true"><span>00:00</span><span>12:00</span><span>24:00</span></p>
+    </section>
+
+    <section class="dials" aria-label="CPU and memory use now">
+      <div class="dial" id="cpu-dial"><p class="reading"><b id="cpu">–</b></p><h2>CPU</h2><p id="cpu-speed"></p></div>
+      <div class="dial" id="memory-dial"><p class="reading"><b id="memory">–</b></p><h2>Memory</h2><p id="memory-note"></p></div>
+    </section>
+
+    <section class="chart" id="temp-chart">
+      <h2>CPU temperature</h2>
+      <p class="figure"><b id="temp">–</b> <span id="temp-note"></span></p>
+      <div class="plot" id="temp-plot"></div>
+    </section>
+
+    <section class="chart" id="cpu-chart">
+      <h2>CPU use, last hour</h2>
+      <p class="picked" id="cpu-note"></p>
+      <div class="plot" id="cpu-plot"></div>
+      <ul class="procs" id="procs" aria-label="Programs using the CPU most"></ul>
+    </section>
+
+    <section class="meters" aria-label="Disk, fans and internet">
+      <div class="wide"><h2>Disk</h2><p id="disk">–</p><div class="bar"><i id="disk-bar"></i></div></div>
+      <div><h2>Fans</h2><p id="fans">–</p></div>
+      <div><h2>Internet</h2><p id="net">–</p></div>
+    </section>
+
+    <section class="buttons">
+      <h2 id="mode-name">Power mode</h2>
+      <div class="modes" role="group" aria-labelledby="mode-name">
+        <button type="button" data-mode="power-saver">Saver</button>
+        <button type="button" data-mode="balanced">Balanced</button>
+        <button type="button" data-mode="performance">Performance</button>
+      </div>
+      <p id="mode-note">During a power cut your PC changes to Saver by itself.</p>
+      <div class="pair">
+        <button type="button" class="small" id="charge">Charge to 100% once</button>
+        <button type="button" class="small" id="screensaver">Start screensaver</button>
+      </div>
+      <p id="control-note" role="status"></p>
+    </section>
+
+    <section class="log">
+      <h2>What happened</h2>
+      <ol id="events"></ol>
+    </section>
+
+    <details class="table">
+      <summary>Last hour as a table</summary>
+      <table><thead><tr><th>Time</th><th>Temperature</th><th>CPU use</th></tr></thead><tbody id="rows"></tbody></table>
+    </details>
+
+    <button type="button" class="signout" id="signout">Sign out on all devices</button>
+  </div>
+</main>
+<dialog id="viewer" aria-label="Photo or clip">
+  <div id="viewer-media"></div>
+  <p id="viewer-time"></p>
+  <div class="viewer-buttons">
+    <button type="button" id="viewer-close">Close</button>
+    <a id="viewer-download" download>Save</a>
+    <button type="button" id="viewer-delete">Delete</button>
+  </div>
+</dialog>
+<script src="/app.js" defer></script>
+</body>
+</html>

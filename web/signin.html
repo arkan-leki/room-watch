@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1d1e23">
+<title>Room Watch</title>
+<link rel="icon" href="/icon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="signin">
+<main>
+  <form id="form">
+    <h1 id="title">Room Watch</h1>
+    <p id="intro">Sign in to see your PC and your room.</p>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required autofocus>
+    <div id="again-row" hidden>
+      <label for="again">Same password again</label>
+      <input id="again" type="password" autocomplete="new-password">
+    </div>
+    <p class="error" id="error" role="alert"></p>
+    <button id="submit" type="submit">Sign in</button>
+  </form>
+</main>
+<script src="/signin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[Unit]
+Description=Private Tailscale link to Room Watch
+
+[Service]
+# Runs without admin rights, so it can't change this PC's own network settings.
+ExecStart=%h/.local/lib/room-watch/tailscaled --tun=userspace-networking --statedir=%h/.local/state/room-watch/tailscale --socket=%t/room-watch-link.sock --no-logs-no-support
+StateDirectory=room-watch/tailscale
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
